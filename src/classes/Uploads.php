@@ -62,6 +62,14 @@ class fwUploads
 		return $limits ? min($limits) : PHP_INT_MAX;
 	}
 
+	/** PHP's limit for all of a sending (several files together), a little kept for the other fields */
+	public static function postLimit(): int
+	{
+		$v = trim((string) ini_get('post_max_size'));
+		$bytes = (int) $v * match (strtolower(substr($v, -1))) { 'g' => 1024 ** 3, 'm' => 1024 ** 2, 'k' => 1024, default => 1 };
+		return $bytes > 0 ? max(0, $bytes - 64 * 1024) : PHP_INT_MAX;
+	}
+
 	/** "PDF, DOCX … · max. 10 MB" for the website */
 	public static function limits($content): string
 	{

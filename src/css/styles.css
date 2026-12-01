@@ -254,6 +254,57 @@ section[data-block="form"] {
 		color: var(--pw-fw-help);
 	}
 
+	/* several files: the chosen ones below the field, each with its remove button */
+	[data-formwizard-files] {
+		display: grid;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875em;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.375rem 0.25rem 0.375rem 0.75rem;
+			border: var(--pwform-field-border-width, 1px) solid var(--pw-fw-border);
+			border-radius: var(--pwform-field-radius, 0.375rem);
+			background-color: var(--pw-fw-background);
+			color: var(--pw-fw-text);
+		}
+		li > span:first-child {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		li > span + span {
+			color: var(--pw-fw-help);
+			white-space: nowrap;
+		}
+		button {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: none;
+			color: inherit;
+			font: inherit;
+			font-size: 1.25em;
+			line-height: 1;
+			cursor: pointer;
+		}
+		button:hover,
+		button:focus-visible {
+			background-color: color-mix(in srgb, currentColor 10%, transparent);
+		}
+	}
+
 	/* phones: the fields' text never below 16 px – smaller, iPhone and iPad
 	   zoom into the field when it is tapped */
 	@media (max-width: 767px) {

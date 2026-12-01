@@ -195,7 +195,7 @@ class fwRender
 				$accept = fwUploads::accept($c);
 				$multi  = $c->get('multiple')->toBool();
 				return $wrap('<label for="' . $id . '">' . $label . $star . '</label>' . "\n"
-					. '<input type="file" id="' . $id . '" name="fwfiles[' . $key . '][]"' . ($multi ? ' multiple' : '')
+					. '<input type="file" id="' . $id . '" name="fwfiles[' . $key . '][]"' . ($multi ? ' multiple' . self::multipleData($c) : '')
 					. ($accept !== '' ? ' accept="' . esc($accept, 'attr') . '"' : '')
 					. ($f['required'] ? ' required aria-required="true"' : '') . ($error ? ' aria-invalid="true"' : '')
 					. ($described ? ' aria-describedby="' . implode(' ', $described) . '"' : '') . '>' . "\n"
@@ -259,6 +259,18 @@ class fwRender
 	{
 		[$name, $arg] = array_pad(explode(':', $code, 2), 2, '');
 		return tt('formwizard.error.' . $name, null, ['value' => $arg]) ?? $code;
+	}
+
+	/** Several files: the limits and texts for the list in the browser (assets/formwizard.js) */
+	private static function multipleData($c): string
+	{
+		$mb = fn (int $bytes) => str_replace('.0', '', (string) round($bytes / 1024 / 1024, 1)) . ' MB';
+		$max   = fwUploads::maxBytes($c);
+		$total = fwUploads::postLimit();
+		return ' data-max="' . $max . '"' . ($total < PHP_INT_MAX ? ' data-total="' . $total . '"' : '')
+			. ' data-remove="' . esc(t('formwizard.upload.remove'), 'attr') . '"'
+			. ' data-error-size="' . esc(self::error('filesize:' . $mb($max)), 'attr') . '"'
+			. ' data-error-total="' . esc(self::error('filestotal:' . ceil($total / 1024 / 1024) . ' MB'), 'attr') . '"';
 	}
 
 	/** {{ key }} (also {key}) replaced by what was entered – $text is escaped already */
