@@ -7,6 +7,22 @@
 	margin-inline-start: auto;
 }
 
+/* a group of the menu: its entries indented below it; the arrow turned
+   while unfolded; with the menu folded to its icons only the group */
+.k-panel-menu-button[id^="k-menu-child-"] {
+	padding-inline-start: 1.75rem;
+}
+.k-panel-menu-button[id^="k-menu-group-"] .k-button-arrow {
+	margin-inline-start: auto;
+	transition: transform 0.15s;
+}
+.k-panel-menu-button[id^="k-menu-group-open-"] .k-button-arrow {
+	transform: rotate(180deg);
+}
+.k-panel[data-menu="false"] .k-panel-menu-button[id^="k-menu-child-"] {
+	display: none;
+}
+
 /* a field's options (the editor): its label hidden – the heading above
    names them; the list stays required (at least one) */
 .k-drawer .k-structure-field.k-field-name-options > .k-field-header .k-field-label {

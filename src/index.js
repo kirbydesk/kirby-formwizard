@@ -6,6 +6,7 @@ import Submission from './views/Submission.vue';
 import Forms from './pw/Forms.vue';
 import FormPreview from './pw/FormPreview.vue';
 import WhenField from './components/WhenField.vue';
+import PanelMenu from './components/PanelMenu.js';
 
 const types = ['fwtext', 'fwemail', 'fwtel', 'fwnumber', 'fwdate', 'fwtextarea', 'fwselect', 'fwradio', 'fwcheckboxes', 'fwfile', 'fwhidden', 'fwinfo', 'fwconsent'];
 
@@ -20,6 +21,8 @@ panel.plugin('kirbydesk/kirby-formwizard', {
 		fwwhen: WhenField,
 	},
 	components: {
+		// the menu: the forms in a group to unfold (two or more)
+		'k-panel-menu': PanelMenu,
 		'k-formwizard-submissions-view': Submissions,
 		'k-formwizard-submission-view': Submission,
 		// the tab "Forms" in the Project Wizard

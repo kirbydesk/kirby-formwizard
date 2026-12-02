@@ -7,7 +7,8 @@ use Kirby\Panel\Panel;
 /**
  * The Panel menu: each form that stores its submissions, by its name – for
  * everyone who reads them, also without the Project Wizard (the forms are
- * built there, in its tab "Forms"). New submissions: a badge. The views
+ * built there, in its tab "Forms"). New submissions: a badge. Two forms or
+ * more: in a group to unfold (src/components/PanelMenu.js). The views
  * (all submissions, filtered by form; one submission) in one area without
  * an entry of its own.
  */
@@ -30,7 +31,8 @@ foreach (fwForms::scannedFolders() as $folder) {
 		'menu'    => function () use ($folder, $badge) {
 			$form = fwForms::byFolder($folder);
 			if (!$form instanceof FormwizardFormPage || !$form->fwStores() || !fwSubmissionsView::allowed()) return false;
-			return $badge($form) ?: true;
+			// (two forms or more: together in the group "Forms", to unfold)
+			return [...$badge($form), 'menuGroup' => ['id' => 'formwizard', 'text' => t('formwizard.forms'), 'icon' => 'email']];
 		},
 		'current' => fn ($current = null) => $current === 'formwizard-submissions' && $shownFolder() === $folder,
 	];
