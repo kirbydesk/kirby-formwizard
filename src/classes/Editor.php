@@ -57,12 +57,11 @@ class fwEditor
 		fwForms::adoptDefaultRecipient();
 		$items = [];
 		foreach (fwForms::forms()->sortBy('title', 'asc') as $form) {
-			$new = fwSubmissions::countNew($form);
+			// (no count of new submissions here: those are in the Panel's menu)
 			$items[] = [
 				'view'  => 'form:' . $form->slug(),
 				'text'  => $form->title()->value(),
 				'icon'  => 'formwizard',
-				'badge' => $new ?: null,
 			];
 		}
 		// (a new form: the button above the list of all)

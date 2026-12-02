@@ -1,6 +1,7 @@
 /* The Panel menu: the count of new submissions at the end of the row,
    not on its corner (only with the menu open) */
-.k-panel[data-menu="true"] .k-panel-menu-button[href*="formwizard/submissions"] .k-button-badge {
+.k-panel[data-menu="true"] .k-panel-menu-button[href*="formwizard/submissions"] .k-button-badge,
+.k-panel[data-menu="true"] .k-panel-menu-button[id^="k-menu-group-"] .k-button-badge {
 	position: static;
 	inset: auto;
 	transform: none;

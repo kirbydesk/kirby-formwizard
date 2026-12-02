@@ -45,12 +45,15 @@ export default {
 				const open = this.unfolded[group.id] ?? (current || remembered(group.id));
 				if (!seen[group.id]) {
 					seen[group.id] = true;
+					// (something new in it: the sum of its badges instead of the arrow)
+					const sum = children.reduce((total, e) => total + (parseInt(e.badge?.text, 10) || 0), 0);
 					out.push({
 						// (its state in the id: the button passes on no other attribute)
 						id: 'k-menu-group-' + (open ? 'open-' : '') + group.id,
 						text: group.text,
 						icon: group.icon,
-						dropdown: true,
+						dropdown: sum === 0,
+						...(sum ? { badge: { text: String(sum), theme: 'notice' } } : {}),
 						click: () => this.toggleGroup(group.id, open),
 					});
 				}

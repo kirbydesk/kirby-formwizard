@@ -44,7 +44,6 @@ Kirby::plugin('kirbydesk/kirby-formwizard', [
 			'icon'      => 'formwizard',
 			'component' => 'k-formwizard-pw',
 			'menu'      => 'formwizard/pw/menu',
-			'badge'     => fwSubmissions::countNew(),
 			// its settings page shows the mail server (Project Wizard's pwMail)
 			'mail'      => true,
 		],
