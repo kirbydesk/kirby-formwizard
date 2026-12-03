@@ -55,7 +55,8 @@ Kirby::plugin('kirbydesk/kirby-formwizard', [
 	'blueprints'   => require __DIR__ . '/src/extensions/blueprints.php',
 	// a field's condition: a select whose choices the Panel narrows to the
 	// choice fields above it (k-fwwhen-field)
-	'fields'       => ['fwwhen' => ['extends' => 'select']],
+	// (Kirby 6: fields as classes only)
+	'fields'       => version_compare(Kirby::version(), '6', '>=') ? ['fwwhen' => (require_once __DIR__ . '/src/classes/WhenField.php')] : ['fwwhen' => ['extends' => 'select']],
 	'hooks'        => require __DIR__ . '/src/extensions/hooks.php',
 	'routes'       => require __DIR__ . '/src/extensions/routes.php',
 	'snippets'     => [
