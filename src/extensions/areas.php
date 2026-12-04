@@ -32,7 +32,8 @@ foreach (fwForms::scannedFolders() as $folder) {
 			$form = fwForms::byFolder($folder);
 			if (!$form instanceof FormwizardFormPage || !$form->fwStores() || !fwSubmissionsView::allowed()) return false;
 			// (two forms or more: together in the group "Forms", to unfold)
-			return [...$badge($form), 'menuGroup' => ['id' => 'formwizard', 'text' => t('formwizard.forms'), 'icon' => 'email']];
+			// (Kirby 6 passes on the class only, not the group: the menu reads it there)
+			return [...$badge($form), 'menuGroup' => ['id' => 'formwizard', 'text' => t('formwizard.forms'), 'icon' => 'email'], 'class' => 'fw-menu-group-formwizard'];
 		},
 		'current' => fn ($current = null) => $current === 'formwizard-submissions' && $shownFolder() === $folder,
 	];
@@ -99,7 +100,7 @@ return $areas + [
 							'formName'   => $name,
 							'pagination' => ['page' => $page, 'limit' => $limit, 'total' => $total],
 							'retention'  => fwSubmissions::retention(),
-							'csv'        => Panel::url('formwizard/submissions.csv') . ($filter['form'] !== '' ? '?form=' . rawurlencode($filter['form']) : ''),
+							'csv'        => fwSubmissionsView::panelUrl('formwizard/submissions.csv') . ($filter['form'] !== '' ? '?form=' . rawurlencode($filter['form']) : ''),
 						],
 					];
 				},

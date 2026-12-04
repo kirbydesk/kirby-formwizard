@@ -1,7 +1,8 @@
+import { reactive } from 'vue';
 /* The form being edited (Project Wizard › Forms › a form): its fields,
    for the field list and the conditions' choices – the condition's drawer
    is not inside the blocks field, so it reads them here */
-export const fwEditor = window.Vue.observable({ blocks: [] });
+export const fwEditor = reactive({ blocks: [] });
 
 // the slug of a text as the server keeps an option's value (the default
 // language's rules, see Editor::adoptLegacy)

@@ -35,8 +35,8 @@
 
 			<dl class="fw-sub-fields">
 				<template v-for="(field, i) in submission.fields">
-					<dt :key="'l' + i">{{ field.label }}</dt>
-					<dd :key="'v' + i" :class="{ 'is-long': field.type === 'fwtextarea' }">
+					<dt>{{ field.label }}</dt>
+					<dd :class="{ 'is-long': field.type === 'fwtextarea' }">
 						<a v-if="field.type === 'fwemail'" :href="'mailto:' + field.value">{{ field.value }}</a>
 						<a v-else-if="field.type === 'fwtel'" :href="'tel:' + field.value.replace(/[^0-9+]/g, '')">{{ field.value }}</a>
 						<template v-else>{{ field.value }}</template>

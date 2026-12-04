@@ -38,13 +38,20 @@ class fwSubmissionsView
 			'files'    => array_map(fn ($f) => [
 				'name' => $f['name'],
 				'size' => fwUploads::size((int) ($f['size'] ?? 0)),
-				'url'  => \Kirby\Panel\Panel::url('formwizard/submissions/' . $record['id'] . '/files/' . rawurlencode($f['name'])),
+				'url'  => self::panelUrl('formwizard/submissions/' . $record['id'] . '/files/' . rawurlencode($f['name'])),
 			], $record['files'] ?? []),
 			'log'      => $record['log'] ?? [],
 		];
 	}
 
 	/** May the user read and change submissions? (the access to the area; unknown: allowed, see fwEditor::guard()) */
+	// a Panel URL (Kirby 5: Panel::url() static, Kirby 6: on the Panel object)
+	public static function panelUrl(string $path): string
+	{
+		$kirby = kirby();
+		return method_exists($kirby, 'panel') ? $kirby->panel()->url($path) : \Kirby\Panel\Panel::url($path);
+	}
+
 	public static function allowed(): bool
 	{
 		$user = kirby()->user();

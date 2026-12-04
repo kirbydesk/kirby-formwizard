@@ -7,10 +7,13 @@ import Forms from './pw/Forms.vue';
 import FormPreview from './pw/FormPreview.vue';
 import WhenField from './components/WhenField.vue';
 import PanelMenu from './components/PanelMenu.js';
+import compat from './compat.js';
 
 const types = ['fwtext', 'fwemail', 'fwtel', 'fwnumber', 'fwdate', 'fwtextarea', 'fwselect', 'fwradio', 'fwcheckboxes', 'fwfile', 'fwhidden', 'fwinfo', 'fwconsent'];
 
 panel.plugin('kirbydesk/kirby-formwizard', {
+  // Vue 2's $set/$delete and hooks on Vue 3 (Kirby 6)
+  use: [compat],
 	// the fields of a form: one row each
 	blocks: {
 		// the block: a form on a page
